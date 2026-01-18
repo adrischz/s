@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mis Componentes</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #111, #000);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* PARTICULAS */
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* TITULO */
+h1 {
+  text-align: center;
+  font-size: 48px;
+  padding: 30px;
+  color: red;
+  text-shadow: 0 0 20px rgba(255,0,0,0.8);
+}
+
+/* CONTENEDOR */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* TARJETAS */
+.componente {
+  background: rgba(0,0,0,0.75);
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  border: 2px solid rgba(255,0,0,0.4);
+  animation: entrada 0.8s ease forwards;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.componente:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 35px rgba(255,0,0,0.9);
+}
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+img {
+  max-width: 280px;
+  margin: 20px auto;
+  border-radius: 15px;
+  transition: transform 0.4s;
+}
+
+.componente:hover img {
+  transform: scale(1.08);
+}
+
+/* BOTON */
+button {
+  background: black;
+  color: red;
+  padding: 14px 30px;
+  border-radius: 10px;
+  border: 2px solid red;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+  transition: all 0.3s;
+}
+
+button:hover {
+  background: red;
+  color: black;
+  box-shadow: 0 0 15px red;
+}
+
+/* PRECIO */
+.precio {
+  font-size: 22px;
+  color: gold;
+  margin-top: 10px;
+}
+
+/* FORM */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: none;
+  background: #111;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<h1>Mis Componentes</h1>
+
+<div class="container">
+
+<!-- CPU -->
+<div class="componente" data-precio="250000">
+  <h2>AMD Ryzen 5 4600G</h2>
+  <p>6 núcleos / 12 hilos · Radeon Vega</p>
+  <img src="https://http2.mlstatic.com/D_NQ_NP_2X_625019-MLA92411348192_092025-F.webp">
+  <div class="precio">$<span class="contador">0</span></div>
+  <a href="https://www.mercadolibre.com.ar/microprocesador-pc-amd-ryzen-5-4600g-8mb-37ghz-am4/p/MLA19470792" target="_blank">
+    <button>Ver precio actual</button>
+  </a>
+</div>
+
+<!-- MOTHER -->
+<div class="componente" data-precio="120000">
+  <h2>Asus Prime A320M-K</h2>
+  <p>Socket AM4 · DDR4 · HDMI</p>
+  <img src="https://http2.mlstatic.com/D_NQ_NP_2X_690393-MLA91928822221_092025-F.webp">
+  <div class="precio">$<span class="contador">0</span></div>
+  <button>Ver precio actual</button>
+</div>
+
+<!-- RAM -->
+<div class="componente" data-precio="90000">
+  <h2>RAM Team 16GB (2x8GB)</h2>
+  <p>3200MHz · CL16 · T-Force Vulcan Z</p>
+  <img src="https://http2.mlstatic.com/D_NQ_NP_2X_865937-MLA99460167976_112025-F.webp">
+  <div class="precio">$<span class="contador">0</span></div>
+  <a href="https://www.mercadolibre.com.ar/memoria-ram-t-force-vulcan-z-gamer-color-gray-16gb-2-team-group-tlzgd416g3200hc16cdc01/p/MLA15798060" target="_blank">
+    <button>Ver precio actual</button>
+  </a>
+</div>
+
+<!-- FUENTE -->
+<div class="componente" data-precio="70000">
+  <h2>Fuente Segotep ATX 500W</h2>
+  <p>Ventilador 120mm · 276W reales</p>
+  <img src="https://http2.mlstatic.com/D_NQ_NP_2X_688954-MLA99968156745_112025-F.webp">
+  <div class="precio">$<span class="contador">0</span></div>
+  <a href="https://www.mercadolibre.com.ar/fuente-de-poder-segotep-atx-500w-276w-23a-ventilador-120mm-negro/p/MLA46110995" target="_blank">
+    <button>Ver precio actual</button>
+  </a>
+</div>
+
+<!-- GABINETE -->
+<div class="componente" data-precio="110000">
+  <h2>Gabinete Naxido Game Pro 7003B</h2>
+  <p>Mid Tower · ATX · Fuente incluida</p>
+  <img src="https://http2.mlstatic.com/D_NQ_NP_2X_614982-MLA95829574177_102025-F.webp">
+  <div class="precio">$<span class="contador">0</span></div>
+  <a href="https://www.mercadolibre.com.ar/gabinete-naxido-game-pro-7003b-mid-tower-atx-c-fuente-600w/up/MLAU3502337189" target="_blank">
+    <button>Ver precio actual</button>
+  </a>
+</div>
+
+<!-- CONTACTO -->
+<div class="componente">
+  <h2>Contacto</h2>
+  <input placeholder="Nombre">
+  <input placeholder="Email">
+  <textarea placeholder="Mensaje"></textarea>
+  <button>Enviar</button>
+</div>
+
+</div>
+
+<script>
+/* CONTADOR DE PRECIOS */
+document.querySelectorAll(".componente").forEach(card => {
+  const precio = card.dataset.precio;
+  if (!precio) return;
+  const span = card.querySelector(".contador");
+  let actual = 0;
+
+  const intervalo = setInterval(() => {
+    actual += Math.ceil(precio / 60);
+    if (actual >= precio) {
+      actual = precio;
+      clearInterval(intervalo);
+    }
+    span.textContent = actual.toLocaleString();
+  }, 20);
+});
+
+/* PARTICULAS ROJAS */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+resize();
+
+let particles = Array.from({length: 100}, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 2 + 1,
+  dx: Math.random() - 0.5,
+  dy: Math.random() - 0.5
+}));
+
+function animar() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "rgba(255,0,0,0.6)";
+  particles.forEach(p => {
+    p.x += p.dx;
+    p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  requestAnimationFrame(animar);
+}
+animar();
+
+window.onresize = resize;
+</script>
+
+</body>
+</html>
+
